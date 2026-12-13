@@ -13,9 +13,16 @@ Tecno Spark 10C, Unisoc T606 (UMS9230). This repo is for Unisoc chipsets only.
 
 ## How to use
 1. Fork this repo.
-2. Open the Actions tab and run the build workflow.
-3. Download the artifact and repack your own stock boot.img with it.
-4. Back up your stock boot.img, then flash.
+2. Open the Actions tab and run the build workflow (or download the latest Release zip directly).
+3. Extract `kernel-dist.zip` — the file you need is:
+   `gki/out/android12-5.4/dist/Image` (raw kernel)
+   or `Image.lz4` if your stock boot.img uses lz4-compressed kernels.
+4. Repack your stock boot.img, replacing its kernel with this `Image`/`Image.lz4`, 
+   keeping the original ramdisk intact. Tools: `mkbootimg`, `magiskboot`, or AnyKernel3.
+5. Back up your stock boot.img first, then flash the repacked one.
+
+The zip also includes build metadata (vmlinux, headers, symbol maps) — 
+not needed for flashing, useful only if you're debugging the kernel itself.
 
 ## Known limitations
 - SUSFS hide rules (add_sus_path etc.) do not persist across reboot yet.
